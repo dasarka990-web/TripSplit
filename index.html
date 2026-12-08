@@ -1,1 +1,579 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TripSplit | Smart Travel Expense Manager</title>
+
+    <meta
+        name="description"
+        content="TripSplit helps friends manage travel expenses, calculate balances and settle payments using UPI."
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="nav-logo">T</span>
+            <span>TripSplit</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#expenses">Expenses</a>
+            <a href="#settlement">Settlement</a>
+            <a href="#upiSettings">UPI Payments</a>
+        </nav>
+    </header>
+
+
+    <main id="dashboard">
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">YOUR JOURNEY, SIMPLIFIED</p>
+
+                <h1>
+                    Explore More.
+                    <br>
+                    Worry About Expenses Less.
+                </h1>
+
+                <p>
+                    Track shared expenses, calculate balances
+                    and settle payments effortlessly with TripSplit.
+                </p>
+
+                <div class="trip-information">
+                    <h2>Rajasthan Adventure</h2>
+
+                    <p>
+                        Delhi → Jaipur → Pushkar → Udaipur
+                    </p>
+
+                    <p>
+                        7 December – 12 December 2026
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-container">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Expenses</p>
+                    <h2 id="totalExpense">₹0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Trip Members</p>
+                    <h2 id="memberCount">4</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Number of Expenses</p>
+                    <h2 id="expenseCount">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TRAVEL ITINERARY ================= -->
+
+        <section class="panel itinerary-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE ADVENTURE</p>
+                    <h2>Your Travel Route</h2>
+                    <p class="section-description">
+                        Four destinations. One unforgettable journey.
+                    </p>
+                </div>
+            </div>
+
+            <div class="itinerary-route">
+
+                <div class="route-item">
+                    <span class="route-number">01</span>
+                    <div>
+                        <h3>Delhi</h3>
+                        <p>Starting Point</p>
+                    </div>
+                </div>
+
+                <div class="route-item">
+                    <span class="route-number">02</span>
+                    <div>
+                        <h3>Jaipur</h3>
+                        <p>The Pink City</p>
+                    </div>
+                </div>
+
+                <div class="route-item">
+                    <span class="route-number">03</span>
+                    <div>
+                        <h3>Pushkar</h3>
+                        <p>The Sacred City</p>
+                    </div>
+                </div>
+
+                <div class="route-item">
+                    <span class="route-number">04</span>
+                    <div>
+                        <h3>Udaipur</h3>
+                        <p>The City of Lakes</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EXPENSE ENTRY ================= -->
+
+        <section class="panel expense-panel" id="expenses">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MANAGE YOUR MONEY</p>
+                    <h2>Add a New Expense</h2>
+                    <p class="section-description">
+                        Record an expense and split it among your trip members.
+                    </p>
+                </div>
+            </div>
+
+
+            <form id="expenseForm">
+
+                <div class="form-group">
+                    <label for="title">Expense Description</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Example: Hotel booking"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="date">Expense Date</label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Activities">Activities</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="payer">Paid By</label>
+
+                        <select id="payer" required>
+                            <option value="Aman">Aman</option>
+                            <option value="Riya">Riya</option>
+                            <option value="Karan">Karan</option>
+                            <option value="Neha">Neha</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Split Expense Among</label>
+
+                    <div id="participants">
+
+                        <label class="participant-option">
+                            <input
+                                type="checkbox"
+                                value="Aman"
+                                checked
+                            >
+                            Aman
+                        </label>
+
+                        <label class="participant-option">
+                            <input
+                                type="checkbox"
+                                value="Riya"
+                                checked
+                            >
+                            Riya
+                        </label>
+
+                        <label class="participant-option">
+                            <input
+                                type="checkbox"
+                                value="Karan"
+                                checked
+                            >
+                            Karan
+                        </label>
+
+                        <label class="participant-option">
+                            <input
+                                type="checkbox"
+                                value="Neha"
+                                checked
+                            >
+                            Neha
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="add-expense-btn">
+                    + Add Expense
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= RECENT EXPENSES ================= -->
+
+        <section class="panel recent-expenses-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPENSE HISTORY</p>
+                    <h2>Recent Expenses</h2>
+                    <p class="section-description">
+                        Keep track of everything spent during your trip.
+                    </p>
+                </div>
+            </div>
+
+            <div id="expenseList">
+                <p class="empty-message">
+                    No expenses added yet.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= MEMBER BALANCES ================= -->
+
+        <section class="panel balances-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MEMBER ACCOUNTS</p>
+                    <h2>Member Balances</h2>
+                    <p class="section-description">
+                        See who needs to receive money and who needs to pay.
+                    </p>
+                </div>
+            </div>
+
+            <div id="balanceList"></div>
+
+        </section>
+
+
+        <!-- ================= SETTLEMENT ================= -->
+
+        <section class="panel settlement-panel" id="settlement">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SMART CALCULATION</p>
+                    <h2>Smart Settlement</h2>
+                    <p class="section-description">
+                        Automatically calculate the payments required
+                        to settle everyone's balances.
+                    </p>
+                </div>
+            </div>
+
+
+            <div id="settlementList">
+                <p class="settlement-empty">
+                    No settlements required yet.
+                </p>
+            </div>
+
+
+            <div class="settlement-summary">
+                <p>Total Settlement Amount</p>
+                <h2 id="settlementTotal">₹0.00</h2>
+            </div>
+
+
+            <!-- UPI PAYMENT CARDS ARE GENERATED HERE -->
+
+            <div class="payment-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PAYMENT CENTER</p>
+                        <h2>Settle Payments with UPI</h2>
+
+                        <p class="section-description">
+                            Use the payment cards and QR codes below
+                            to pay the members you owe.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- JavaScript generates one card per settlement -->
+
+                <div id="paymentCards">
+
+                    <p class="empty-message">
+                        Payment cards will appear when a settlement is generated.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= UPI SETTINGS ================= -->
+
+        <section class="panel upi-panel" id="upiSettings">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PAYMENT CONFIGURATION</p>
+                    <h2>Member UPI Settings</h2>
+
+                    <p class="section-description">
+                        Enter each member's UPI ID.
+                        TripSplit will use the recipient's UPI ID
+                        to generate their payment QR code.
+                    </p>
+                </div>
+            </div>
+
+
+            <form id="upiForm">
+
+                <div class="upi-input-grid">
+
+
+                    <div class="upi-field">
+
+                        <label for="upi-Aman">Aman's UPI ID</label>
+
+                        <input
+                            type="text"
+                            id="upi-Aman"
+                            placeholder="example@upi"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="upi-field">
+
+                        <label for="upi-Riya">Riya's UPI ID</label>
+
+                        <input
+                            type="text"
+                            id="upi-Riya"
+                            placeholder="example@upi"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="upi-field">
+
+                        <label for="upi-Karan">Karan's UPI ID</label>
+
+                        <input
+                            type="text"
+                            id="upi-Karan"
+                            placeholder="example@upi"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="upi-field">
+
+                        <label for="upi-Neha">Neha's UPI ID</label>
+
+                        <input
+                            type="text"
+                            id="upi-Neha"
+                            placeholder="example@upi"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="upi-save-btn"
+                >
+                    Save UPI Details
+                </button>
+
+
+                <p
+                    id="upiMessage"
+                    class="upi-message"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= PAYMENT INFORMATION ================= -->
+
+        <section class="panel payment-info-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PAYMENT SECURITY</p>
+                    <h2>Before Making a Payment</h2>
+                </div>
+            </div>
+
+            <ul class="payment-guidelines">
+
+                <li>
+                    Verify the recipient's name and UPI ID before paying.
+                </li>
+
+                <li>
+                    Confirm that the amount displayed in your UPI app
+                    matches the settlement amount.
+                </li>
+
+                <li>
+                    Never share your UPI PIN, OTP or banking password.
+                </li>
+
+                <li>
+                    A generated QR code is a payment request.
+                    It does not confirm that money has been transferred.
+                </li>
+
+                <li>
+                    Always verify the transaction in your UPI app
+                    or bank account.
+                </li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h2>TripSplit</h2>
+
+            <p>
+                Travel together. Spend smarter. Settle easier.
+            </p>
+
+            <p>
+                © 2026 TripSplit. Built for better journeys.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= QR CODE LIBRARY ================= -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+    </script>
+
+
+    <!-- ================= TRIPSPLIT JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

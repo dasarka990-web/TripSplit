@@ -1,0 +1,985 @@
+
+/* =====================================================
+   TRIPSPLIT — PREMIUM NATURE TRAVEL THEME
+   Complete stylesheet
+===================================================== */
+
+/* 1. GLOBAL SETTINGS */
+
+:root {
+    --forest: #123d32;
+    --forest-dark: #092820;
+    --forest-light: #245b48;
+
+    --teal: #48a999;
+    --teal-light: #8bd5c0;
+
+    --orange: #f2a65a;
+    --orange-light: #ffc078;
+
+    --cream: #f7f4e9;
+    --white: #ffffff;
+
+    --text: #ffffff;
+    --muted: rgba(255,255,255,0.76);
+
+    --glass: rgba(11, 45, 37, 0.84);
+    --glass-light: rgba(255,255,255,0.10);
+
+    --border: rgba(255,255,255,0.18);
+
+    --shadow:
+        0 15px 40px rgba(0,0,0,0.22);
+
+    --radius: 18px;
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+
+    background:
+        linear-gradient(
+            rgba(5, 30, 25, 0.48),
+            rgba(5, 30, 25, 0.72)
+        ),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 3. NAVIGATION BAR */
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 7%;
+
+    background: rgba(5, 30, 25, 0.91);
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    position: relative;
+    z-index: 10;
+}
+
+.logo,
+.nav-logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--white);
+}
+
+.logo span,
+.nav-logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.profile,
+.profile-button {
+    background: var(--glass-light);
+    border: 1px solid var(--border);
+    padding: 9px 17px;
+    border-radius: 30px;
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* 4. MAIN PAGE CONTAINER */
+
+.container,
+.dashboard,
+.main-container {
+    width: min(1200px, 90%);
+    margin: 35px auto 70px;
+}
+
+/* 5. HERO SECTION */
+
+.hero {
+    min-height: 350px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 55px;
+
+    border-radius: 25px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 32, 26, 0.94),
+            rgba(5, 32, 26, 0.45)
+        ),
+        url("https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1800&q=90");
+
+    background-size: cover;
+    background-position: center;
+
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 17px;
+    color: var(--white);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    color: var(--orange);
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.hero-button,
+.primary-button {
+    display: inline-block;
+    padding: 13px 25px;
+
+    background: var(--orange);
+    color: var(--forest-dark);
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+.hero-button:hover,
+.primary-button:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+}
+
+/* 6. STATISTICS */
+
+.stats-container,
+.stats-grid,
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 23px;
+    border-radius: var(--radius);
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card p,
+.stat-card .stat-value {
+    color: var(--orange);
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* 7. GENERAL PANELS */
+
+.panel {
+    padding: 27px;
+    margin: 24px 0;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    color: var(--white);
+}
+
+.panel h2 {
+    color: var(--white);
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.panel h3 {
+    color: var(--white);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 8. TRAVEL ITINERARY */
+
+.itinerary,
+.route-container,
+.travel-route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.route-item,
+.destination {
+    padding: 12px 18px;
+    border-radius: 12px;
+
+    background: var(--glass-light);
+    border: 1px solid var(--border);
+
+    color: var(--white);
+    font-weight: 700;
+}
+
+.route-arrow {
+    color: var(--orange);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.trip-date,
+.trip-details {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* 9. EXPENSE FORM */
+
+#expenseForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#expenseForm label,
+.form-group label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#expenseForm input,
+#expenseForm select,
+#expenseForm textarea,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+    border: 1px solid #d0ded6;
+
+    background: rgba(255,255,255,0.97);
+    color: #183d32;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+#expenseForm input:focus,
+#expenseForm select:focus,
+#expenseForm textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(242,166,90,0.2);
+}
+
+#expenseForm button {
+    grid-column: 1 / -1;
+    padding: 14px;
+
+    background: var(--orange);
+    color: var(--forest-dark);
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+#expenseForm button:hover {
+    background: var(--orange-light);
+}
+
+/* 10. PARTICIPANTS */
+
+#participants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+#participants label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    background: var(--glass-light);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    color: var(--white);
+    cursor: pointer;
+}
+
+#participants input {
+    accent-color: var(--orange);
+    width: auto;
+}
+
+/* 11. EXPENSE HISTORY */
+
+#expenseList {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 17px;
+
+    background: var(--glass-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.expense-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.expense-details strong {
+    color: var(--white);
+    font-size: 15px;
+}
+
+.expense-details small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.expense-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.expense-amount {
+    color: var(--orange);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    padding: 7px 12px;
+    border: 1px solid rgba(255,120,120,0.4);
+    border-radius: 8px;
+
+    background: rgba(190,50,50,0.16);
+    color: #ffaaaa;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.delete-btn:hover {
+    background: rgba(190,50,50,0.35);
+}
+
+/* 12. MEMBER BALANCES */
+
+#balanceList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.balance-item {
+    padding: 18px;
+
+    background: var(--glass-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.balance-item strong {
+    color: var(--white);
+    font-size: 16px;
+}
+
+.balance-item p {
+    margin: 7px 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.balance-item small {
+    color: var(--muted);
+}
+
+.positive {
+    color: #8de2b3;
+}
+
+.negative {
+    color: #ffaaaa;
+}
+
+.neutral {
+    color: var(--teal-light);
+}
+
+/* 13. SMART SETTLEMENT */
+
+#settlementList {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.settlement-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 17px;
+
+    background: rgba(255,255,255,0.09);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.settlement-route {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.settlement-person {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.settlement-arrow {
+    color: var(--orange);
+    font-size: 19px;
+}
+
+.settlement-amount {
+    color: var(--orange);
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.settlement-empty,
+.empty-message {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--glass-light);
+    border-radius: 12px;
+}
+
+#settlementTotal {
+    color: var(--orange);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* 14. UPI SETTINGS */
+
+.upi-panel {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--white);
+}
+
+.upi-input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 23px 0;
+}
+
+.upi-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.upi-field input {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #d0ded6;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: var(--forest-dark);
+
+    outline: none;
+}
+
+.upi-field input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(242,166,90,0.2);
+}
+
+.upi-save-btn {
+    padding: 12px 23px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--orange);
+    color: var(--forest-dark);
+
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.upi-save-btn:hover {
+    background: var(--orange-light);
+}
+
+.upi-message {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #a9edc3;
+    font-size: 13px;
+}
+
+/* 15. UPI PAYMENT CARDS */
+
+#paymentCards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.upi-payment-card {
+    padding: 23px;
+
+    background: rgba(5, 35, 28, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.upi-payment-card h3 {
+    color: var(--white);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.upi-payment-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.upi-payment-amount {
+    margin: 16px 0;
+
+    color: var(--orange);
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.upi-qr-container {
+    width: 204px;
+    min-height: 204px;
+
+    padding: 12px;
+    margin: 20px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border-radius: 13px;
+}
+
+.upi-qr-container img,
+.upi-qr-container canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.upi-pay-button {
+    display: block;
+    width: 100%;
+
+    padding: 13px;
+
+    background: var(--orange);
+    color: var(--forest-dark);
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 800;
+    text-align: center;
+
+    transition: 0.2s;
+}
+
+.upi-pay-button:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+}
+
+.upi-payment-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 16. FOOTER */
+
+footer {
+    padding: 28px 7%;
+    margin-top: 55px;
+
+    background: rgba(5, 30, 25, 0.92);
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer strong {
+    color: var(--orange);
+}
+
+/* 17. GENERAL UTILITIES */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* 18. TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .container,
+    .dashboard,
+    .main-container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 38px;
+    }
+
+    .stats-container,
+    .stats-grid,
+    .stats {
+        gap: 12px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+}
+
+/* 19. MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 5%;
+    }
+
+    .logo,
+    .nav-logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .profile,
+    .profile-button {
+        font-size: 12px;
+    }
+
+    .container,
+    .dashboard,
+    .main-container {
+        width: 93%;
+        margin-top: 20px;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 25px;
+        border-radius: 18px;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .stats-container,
+    .stats-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card p,
+    .stat-card .stat-value {
+        font-size: 25px;
+    }
+
+    .panel {
+        padding: 18px;
+        margin: 18px 0;
+    }
+
+    .panel h2 {
+        font-size: 20px;
+    }
+
+    #expenseForm {
+        grid-template-columns: 1fr;
+    }
+
+    #balanceList {
+        grid-template-columns: 1fr;
+    }
+
+    .upi-input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .expense-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .settlement-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settlement-route {
+        gap: 8px;
+    }
+
+    #paymentCards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .itinerary,
+    .route-container,
+    .travel-route {
+        gap: 8px;
+    }
+}
+
+/* 20. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .upi-payment-card {
+        padding: 16px;
+    }
+
+    .upi-qr-container {
+        width: 190px;
+        min-height: 190px;
+    }
+}
